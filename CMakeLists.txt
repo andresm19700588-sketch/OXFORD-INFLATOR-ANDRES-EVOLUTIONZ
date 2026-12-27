@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.22)
+project(Impacto VERSION 0.1.0)
+set(CMAKE_CXX_STANDARD 17)
+include(FetchContent)
+FetchContent_Declare(juce GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.4 GIT_SHALLOW ON)
+FetchContent_MakeAvailable(juce)
+juce_add_plugin(Impacto PRODUCT_NAME "ANDRES Impacto" COMPANY_NAME "ANDRES evolutionz"
+  PLUGIN_MANUFACTURER_CODE Andz PLUGIN_CODE Impc FORMATS VST3 Standalone)
+juce_add_binary_data(Logo SOURCES logo.png)
+target_sources(Impacto PRIVATE Source/Plugin.cpp)
+target_compile_definitions(Impacto PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+target_link_libraries(Impacto PRIVATE Logo juce::juce_audio_utils juce::juce_dsp juce::juce_recommended_config_flags)
