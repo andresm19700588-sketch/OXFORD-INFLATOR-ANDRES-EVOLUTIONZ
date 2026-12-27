@@ -1,0 +1,13 @@
+name: plugin
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build
+      - run: cmake --build build --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ANDRES-Impacto
+          path: build/Impacto_artefacts/Release/
